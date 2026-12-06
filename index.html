@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidy Desk Shop</title>
+  <meta name="description" content="A small practice shop with a working cart and checkout preview.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <h1>Tidy Desk Shop</h1>
+      <a class="cart-link" href="#cart">Cart <span id="cart-badge" class="badge" aria-label="0 items in cart">0</span></a>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section aria-labelledby="products-title">
+      <div class="section-head">
+        <h2 id="products-title">Products</h2>
+        <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <ul id="product-grid" class="product-grid"></ul>
+    </section>
+
+    <aside id="cart" class="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart</h2>
+      <p id="cart-empty" class="cart-empty">Your cart is empty. Add something from the list.</p>
+      <ul id="cart-items" class="cart-items"></ul>
+
+      <dl id="summary" class="summary">
+        <div><dt>Items</dt><dd id="sum-count">0</dd></div>
+        <div><dt>Subtotal</dt><dd id="sum-subtotal"></dd></div>
+        <div><dt>Delivery</dt><dd id="sum-delivery"></dd></div>
+        <div class="grand"><dt>Total</dt><dd id="sum-total"></dd></div>
+      </dl>
+      <p id="delivery-hint" class="hint"></p>
+
+      <button id="checkout-btn" class="btn primary" type="button">Review order</button>
+      <button id="clear-btn" class="link-btn" type="button">Clear cart</button>
+    </aside>
+  </main>
+
+  <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+
+  <dialog id="checkout-dialog" aria-labelledby="dialog-title">
+    <div id="checkout-view">
+      <h2 id="dialog-title">Order preview</h2>
+      <div class="table-scroll">
+        <table class="order-table">
+          <caption class="sr-only">Items in your order</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Price</th></tr></thead>
+          <tbody id="order-rows"></tbody>
+          <tfoot id="order-foot"></tfoot>
+        </table>
+      </div>
+      <p class="note">This is a practice shop. No payment is taken and no card details are needed.</p>
+      <div class="dialog-actions">
+        <button id="back-btn" class="btn ghost" type="button">Back to cart</button>
+        <button id="place-btn" class="btn primary" type="button">Place practice order</button>
+      </div>
+    </div>
+
+    <div id="done-view" hidden>
+      <h2>Order placed</h2>
+      <p id="done-text"></p>
+      <div class="dialog-actions">
+        <button id="done-btn" class="btn primary" type="button">Keep shopping</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="wrap foot"><p>Practice project. The products and prices are made up.</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
